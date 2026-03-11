@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -141,6 +141,10 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 Show Hint
               </button>
+              <button class="ctrl-btn danger" id="giveUpBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Give Up
+              </button>
               <button class="ctrl-btn tertiary" id="newImageBtn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 New Image
@@ -228,6 +232,38 @@
     </div>
   </div>
 
+  <!-- Loss Overlay -->
+  <div class="win-overlay loss-overlay hidden" id="lossOverlay">
+    <div class="win-modal loss-modal">
+      <div class="win-icon">😔</div>
+      <h2 class="win-title loss-title">You Gave Up!</h2>
+      <p class="win-sub">Don't worry — every puzzle is a chance to improve!</p>
+      <div class="win-stats">
+        <div class="win-stat">
+          <span class="win-stat-val" id="lossMoves">0</span>
+          <span class="win-stat-key">Moves Made</span>
+        </div>
+        <div class="win-stat">
+          <span class="win-stat-val" id="lossTime">00:00</span>
+          <span class="win-stat-key">Time Spent</span>
+        </div>
+      </div>
+      <div class="win-img-wrap">
+        <img id="lossImg" src="" alt="Puzzle image" />
+      </div>
+      <div class="win-actions">
+        <button class="ctrl-btn primary wide" id="lossRestartBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/></svg>
+          Try Again
+        </button>
+        <button class="ctrl-btn tertiary wide" id="lossNewImgBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          New Image
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Size Picker Modal -->
   <div class="modal-overlay hidden" id="sizePicker">
     <div class="modal-box">
@@ -269,6 +305,6 @@
   <!-- Hidden canvas for image slicing -->
   <canvas id="sliceCanvas" style="display:none;"></canvas>
 
-  <script src="app.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
