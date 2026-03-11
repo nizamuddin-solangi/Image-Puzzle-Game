@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Puzzle Game</title>
+  <meta name="description" content="Upload any image and turn it into a fun sliding puzzle game. Solve it piece by piece!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated Background Particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect x="1" y="1" width="13" height="13" rx="3" fill="url(#g1)"/>
+          <rect x="18" y="1" width="13" height="13" rx="3" fill="url(#g2)" opacity="0.8"/>
+          <rect x="1" y="18" width="13" height="13" rx="3" fill="url(#g3)" opacity="0.7"/>
+          <rect x="18" y="18" width="13" height="13" rx="3" fill="url(#g4)" opacity="0.9"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="14" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="14" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#f472b6"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+            <linearGradient id="g3" x1="0" y1="0" x2="14" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+            <linearGradient id="g4" x1="0" y1="0" x2="14" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient>
+          </defs>
+        </svg>
+        <span>PuzzleCraft</span>
+      </div>
+      <div class="header-stats" id="headerStats">
+        <div class="stat-badge" id="statMoves">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <span id="movesCount">0</span> moves
+        </div>
+        <div class="stat-badge" id="statTimer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="timerDisplay">00:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Wrapper -->
+  <main class="main-wrapper">
+
+    <!-- Upload Screen -->
+    <section class="upload-screen" id="uploadScreen">
+      <div class="upload-hero">
+        <h1 class="hero-title">
+          <span class="gradient-text">Image Puzzle</span><br />Game
+        </h1>
+        <p class="hero-sub">Upload any image, choose your challenge level, and solve the puzzle!</p>
+
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="upload-icon">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3>Drop your image here</h3>
+          <p>or <button class="link-btn" id="browseBtn">browse files</button></p>
+          <span class="upload-hint">Supports JPG, PNG, GIF, WebP</span>
+        </div>
+
+        <div class="size-selection" id="sizeSelection">
+          <h3 class="size-title">Choose Puzzle Difficulty</h3>
+          <div class="size-grid">
+            <button class="size-btn" data-cols="2" data-rows="2" id="sizeBtn-4">
+              <div class="size-preview size-2x2"></div>
+              <span class="size-label">2×2</span>
+              <span class="size-pieces">4 pieces</span>
+              <span class="diff-badge easy">Easy</span>
+            </button>
+            <button class="size-btn active" data-cols="3" data-rows="3" id="sizeBtn-9">
+              <div class="size-preview size-3x3"></div>
+              <span class="size-label">3×3</span>
+              <span class="size-pieces">9 pieces</span>
+              <span class="diff-badge medium">Medium</span>
+            </button>
+            <button class="size-btn" data-cols="4" data-rows="4" id="sizeBtn-16">
+              <div class="size-preview size-4x4"></div>
+              <span class="size-label">4×4</span>
+              <span class="size-pieces">16 pieces</span>
+              <span class="diff-badge hard">Hard</span>
+            </button>
+            <button class="size-btn" data-cols="5" data-rows="5" id="sizeBtn-25">
+              <div class="size-preview size-5x5"></div>
+              <span class="size-label">5×5</span>
+              <span class="size-pieces">25 pieces</span>
+              <span class="diff-badge expert">Expert</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="start-btn" id="startBtn" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Start Puzzle
+        </button>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section class="game-screen hidden" id="gameScreen">
+      <div class="game-layout">
+
+        <!-- Sidebar: Reference + Controls -->
+        <aside class="game-sidebar">
+          <div class="sidebar-card reference-card">
+            <h3 class="card-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Reference Image
+            </h3>
+            <div class="reference-img-wrap">
+              <img id="referenceImg" src="" alt="Reference" />
+              <div class="ref-overlay">
+                <span>Original</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-card controls-card">
+            <h3 class="card-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 1 0 0 14.14"/></svg>
+              Controls
+            </h3>
+            <div class="controls-list">
+              <button class="ctrl-btn primary" id="restartBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/></svg>
+                Restart Puzzle
+              </button>
+              <button class="ctrl-btn secondary" id="changeSizeBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Change Size
+              </button>
+              <button class="ctrl-btn secondary" id="hintBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Show Hint
+              </button>
+              <button class="ctrl-btn tertiary" id="newImageBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                New Image
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-card stats-card">
+            <h3 class="card-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Live Stats
+            </h3>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-val" id="sidebarMoves">0</span>
+                <span class="stat-key">Moves</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val" id="sidebarTimer">00:00</span>
+                <span class="stat-key">Time</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val" id="sidebarPieces">0/0</span>
+                <span class="stat-key">Placed</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val" id="sidebarSize">3×3</span>
+                <span class="stat-key">Grid</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Puzzle Board -->
+        <div class="game-center">
+          <div class="puzzle-container">
+            <div class="puzzle-board" id="puzzleBoard"></div>
+          </div>
+
+          <!-- Piece Tray -->
+          <div class="tray-section">
+            <h4 class="tray-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              Piece Tray — Drag pieces to the board
+            </h4>
+            <div class="piece-tray" id="pieceTray"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Win Overlay -->
+  <div class="win-overlay hidden" id="winOverlay">
+    <div class="win-modal">
+      <div class="win-confetti" id="confettiContainer"></div>
+      <div class="win-icon">🎉</div>
+      <h2 class="win-title">Puzzle Completed!</h2>
+      <p class="win-sub">Amazing! You solved the puzzle!</p>
+      <div class="win-stats">
+        <div class="win-stat">
+          <span class="win-stat-val" id="winMoves">0</span>
+          <span class="win-stat-key">Total Moves</span>
+        </div>
+        <div class="win-stat">
+          <span class="win-stat-val" id="winTime">00:00</span>
+          <span class="win-stat-key">Time Taken</span>
+        </div>
+      </div>
+      <div class="win-img-wrap">
+        <img id="winImg" src="" alt="Completed puzzle" />
+      </div>
+      <div class="win-actions">
+        <button class="ctrl-btn primary wide" id="winRestartBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/></svg>
+          Play Again
+        </button>
+        <button class="ctrl-btn tertiary wide" id="winNewImgBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          New Image
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Size Picker Modal -->
+  <div class="modal-overlay hidden" id="sizePicker">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Change Puzzle Size</h3>
+        <button class="modal-close" id="sizePickerClose">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="size-grid modal-size-grid">
+        <button class="size-btn" data-cols="2" data-rows="2" data-modal="true">
+          <div class="size-preview size-2x2"></div>
+          <span class="size-label">2×2</span>
+          <span class="size-pieces">4 pieces</span>
+          <span class="diff-badge easy">Easy</span>
+        </button>
+        <button class="size-btn" data-cols="3" data-rows="3" data-modal="true">
+          <div class="size-preview size-3x3"></div>
+          <span class="size-label">3×3</span>
+          <span class="size-pieces">9 pieces</span>
+          <span class="diff-badge medium">Medium</span>
+        </button>
+        <button class="size-btn" data-cols="4" data-rows="4" data-modal="true">
+          <div class="size-preview size-4x4"></div>
+          <span class="size-label">4×4</span>
+          <span class="size-pieces">16 pieces</span>
+          <span class="diff-badge hard">Hard</span>
+        </button>
+        <button class="size-btn" data-cols="5" data-rows="5" data-modal="true">
+          <div class="size-preview size-5x5"></div>
+          <span class="size-label">5×5</span>
+          <span class="size-pieces">25 pieces</span>
+          <span class="diff-badge expert">Expert</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden canvas for image slicing -->
+  <canvas id="sliceCanvas" style="display:none;"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
